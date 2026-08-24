@@ -30,6 +30,15 @@ jobs:
           rustup toolchain install 1.91.1 --profile minimal --component clippy,rustfmt
           rustup default 1.91.1
 
+      - name: Set up zrail
+        uses: zactionsz/setup-zrail@9b0d4b677b1f5e138d63e11bb1f67bb8716ed5d9
+        with:
+          version: "0.0.2"
+          sha256: fb535cf8a72cf15995f0c4d2ea640629624b300736c67c7961e058f4a12419d9
+
+      - name: Verify installed zrail
+        run: zrail --version
+
       - name: Run canonical repository gate
         run: ./scripts/check
 
